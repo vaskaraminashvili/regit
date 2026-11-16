@@ -3,6 +3,7 @@
 use App\Http\Controllers\BogCallbackController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\FlittCallbackController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PagesController;
 use App\Http\Controllers\ProductController;
@@ -22,12 +23,15 @@ Route::patch('/cart/update/{product}', [CartController::class, 'update'])->name(
 Route::delete('/cart/remove/{product}', [CartController::class, 'remove'])->name('cart.remove');
 
 Route::post('/bog/callback', BogCallbackController::class)->name('bog.callback');
+Route::post('/flitt/callback', FlittCallbackController::class)->name('flitt.callback');
+Route::match(['get', 'post'], '/flitt/return/{order}', [FlittCallbackController::class, 'return'])->name('flitt.return');
 
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::post('/checkout/installment', [CheckoutController::class, 'storeInstallment'])->name('checkout.installment');
     Route::post('/checkout/tbc-installment', [CheckoutController::class, 'storeTbcInstallment'])->name('checkout.tbc-installment');
+    Route::post('/checkout/flitt-installment', [CheckoutController::class, 'storeFlittInstallment'])->name('checkout.flitt-installment');
     Route::get('/checkout/installment/{order}/fail', [CheckoutController::class, 'installmentFail'])->name('checkout.installment.fail');
     Route::get('/orders/{order}/thank-you', [CheckoutController::class, 'thankYou'])->name('orders.thank-you');
 

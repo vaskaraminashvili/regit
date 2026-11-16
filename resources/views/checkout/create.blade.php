@@ -71,7 +71,7 @@
                             </div>
                         </div>
 
-                        @if ($tbcConfigured)
+                        @if ($tbcConfigured || $flittConfigured)
                             {{-- TBC's own button CSS (tbcganvadeba.ge/assets/css/tbc-ganvadeba-button.css) returns HTML, not CSS, so the button is styled locally. --}}
                             <div class="checkout-installment mt-4">
                                 <div class="checkout-installment__card checkout-installment__card--tbc">
@@ -82,10 +82,20 @@
                                         <p class="checkout-installment__text mb-3">გააფორმეთ განვადება ონლაინ, TBC
                                             ბანკის გვერდზე გადასვლით.</p>
                                         <div class="checkout-installment__actions">
-                                            <button type="button" id="tbc-installment-button"
-                                                class="tbc-installment-btn btn checkout-installment__btn checkout-installment__btn--tbc">
-                                                მოითხოვე განვადება
-                                            </button>
+                                            @if ($flittConfigured)
+                                                <button type="button" id="flitt-bnpl-button"
+                                                    data-endpoint="{{ route('checkout.flitt-installment') }}"
+                                                    class="js-redirect-installment btn checkout-installment__btn checkout-installment__btn--tbc">
+                                                    ნაწილ-ნაწილ გადახდა
+                                                </button>
+                                            @endif
+                                            @if ($tbcConfigured)
+                                                <button type="button" id="tbc-installment-button"
+                                                    data-endpoint="{{ route('checkout.tbc-installment') }}"
+                                                    class="js-redirect-installment tbc-installment-btn btn checkout-installment__btn checkout-installment__btn--tbc">
+                                                    მოითხოვე განვადება
+                                                </button>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -347,15 +357,14 @@
                 openCalculator(calculatorOptions(plan), plan === 'installment');
             }
 
-            var tbcButton = document.getElementById('tbc-installment-button');
-            if (tbcButton) {
+            document.querySelectorAll('.js-redirect-installment').forEach(function(tbcButton) {
                 tbcButton.addEventListener('click', function() {
                     hideError();
                     if (!form.reportValidity()) {
                         return;
                     }
                     tbcButton.disabled = true;
-                    fetch(@json(route('checkout.tbc-installment')), {
+                    fetch(tbcButton.dataset.endpoint, {
                             method: 'POST',
                             headers: {
                                 'Accept': 'application/json',
@@ -379,7 +388,7 @@
                                 (data && data.message) || 'განვადების განაცხადი ვერ შეიქმნა.');
                         });
                 });
-            }
+            });
 
             bnplButton.addEventListener('click', function() {
                 startPayment('bnpl');

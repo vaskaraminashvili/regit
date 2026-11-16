@@ -36,6 +36,7 @@ class CheckoutController extends Controller
             'bogPublicKey' => config('services.bog.public_key') ?: config('services.bog.client_id'),
             'bogSandbox' => $this->bog->isSandbox(),
             'tbcConfigured' => app(\App\Services\TbcInstallmentService::class)->isConfigured(),
+            'flittConfigured' => app(\App\Services\FlittService::class)->isConfigured(),
         ]);
     }
 
@@ -62,6 +63,13 @@ class CheckoutController extends Controller
     public function storeTbcInstallment(StoreCheckoutRequest $request): JsonResponse
     {
         $result = $this->orders->placeTbcInstallmentOrder($request->user(), $request->validated());
+
+        return response()->json(['redirectUrl' => $result['redirect_url']]);
+    }
+
+    public function storeFlittInstallment(StoreCheckoutRequest $request): JsonResponse
+    {
+        $result = $this->orders->placeFlittInstallmentOrder($request->user(), $request->validated());
 
         return response()->json(['redirectUrl' => $result['redirect_url']]);
     }

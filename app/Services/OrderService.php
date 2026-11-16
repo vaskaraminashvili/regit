@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
@@ -14,7 +15,8 @@ class OrderService
     public function __construct(
         protected CartService $cart,
         protected BogPaymentService $bog,
-        protected TbcInstallmentService $tbc
+        protected TbcInstallmentService $tbc,
+        protected FlittService $flitt
     ) {}
 
     public function placeOrder(User $user, array $data): Order
@@ -109,6 +111,68 @@ class OrderService
 
             return ['order' => $order, 'redirect_url' => $redirectUrl];
         });
+    }
+
+    /** @return array{order: Order, redirect_url: string} */
+    public function placeFlittInstallmentOrder(User $user, array $data): array
+    {
+        $items = $this->cartItemsReadyForCheckout();
+
+        if ($items->sum('line_total') < FlittService::MIN_AMOUNT) {
+            throw ValidationException::withMessages([
+                'installment' => 'განვადების მინიმალური თანხა '.FlittService::MIN_AMOUNT.' ₾-ია.',
+            ]);
+        }
+
+        return DB::transaction(function () use ($user, $data, $items) {
+            $order = $this->createOrder($user, $data, $items, [
+                'status' => 'pending',
+                'payment_method' => 'flitt_installment',
+                'payment_status' => 'created',
+            ]);
+
+            try {
+                $redirectUrl = $this->flitt->createCheckoutUrl($order);
+            } catch (RuntimeException $exception) {
+                throw ValidationException::withMessages(['installment' => $exception->getMessage()]);
+            }
+
+            $this->cart->clear();
+
+            return ['order' => $order, 'redirect_url' => $redirectUrl];
+        });
+    }
+
+    /** Applies a signature-verified Flitt callback. */
+    public function applyFlittCallback(array $data): void
+    {
+        if (! preg_match('/^'.FlittService::ORDER_PREFIX.'(\d+)$/', (string) ($data['order_id'] ?? ''), $matches)) {
+            return;
+        }
+
+        $order = Order::query()->where('payment_method', 'flitt_installment')->find($matches[1]);
+        $status = $data['order_status'] ?? null;
+
+        if (! $order || ! is_string($status) || $status === '') {
+            return;
+        }
+
+        // Never mark an order paid for an amount different from what we asked for.
+        if ($status === 'approved' && (int) ($data['amount'] ?? 0) !== $this->flitt->amountFor($order)) {
+            Log::warning('Flitt callback amount mismatch.', ['order' => $order->id]);
+
+            return;
+        }
+
+        $order->update([
+            'payment_status' => $status,
+            'status' => match ($status) {
+                'approved' => 'processing',
+                'reversed' => 'cancelled',
+                'declined', 'expired' => $order->status === 'pending' ? 'cancelled' : $order->status,
+                default => $order->status,
+            },
+        ]);
     }
 
     public function applyBogCallback(array $payload): void

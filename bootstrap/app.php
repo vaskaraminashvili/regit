@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->validateCsrfTokens(except: [
             'bog/callback',
+            'flitt/callback',
+            'flitt/return/*',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

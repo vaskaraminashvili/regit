@@ -35,6 +35,11 @@ return [
         ],
     ],
 
+    'flitt' => [
+        'merchant_id' => env('FLITT_MERCHANT_ID'),
+        'secret_key' => env('FLITT_SECRET_KEY'),
+    ],
+
     'tbc' => [
         'sandbox' => filter_var(env('TBC_SANDBOX', true), FILTER_VALIDATE_BOOLEAN),
         'api_key' => env('TBC_API_KEY'),

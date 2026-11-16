@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Order;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
 class TbcInstallmentService
@@ -36,7 +37,8 @@ class TbcInstallmentService
                 'priceTotal' => $order->total,
                 'products' => $order->items->map(fn ($item) => [
                     'name' => $item->title,
-                    'price' => $item->price,
+                    // TBC sums `price` across products to compare with priceTotal (ignores quantity), so send the line total.
+                    'price' => $item->line_total,
                     'quantity' => $item->quantity,
                 ])->values()->all(),
             ]);
@@ -54,23 +56,20 @@ class TbcInstallmentService
     protected function accessToken(): string
     {
         // Docs say expires_in is ~90 days (ms); cache far shorter to stay safe.
-        return Cache::remember('tbc.access_token.'.(config('services.tbc.sandbox') ? 'test' : 'live'), 3600, function () {
-            $response = Http::asForm()
-                ->withBasicAuth(config('services.tbc.api_key'), config('services.tbc.api_secret'))
-                ->timeout(15)
-                ->post($this->baseUrl().'/oauth/token', [
-                    'grant_type' => 'client_credentials',
-                    'scope' => 'online_installments',
-                ]);
+        $response = Http::asForm()
+            ->withBasicAuth(config('services.tbc.api_key'), config('services.tbc.api_secret'))
+            ->timeout(15)
+            ->post($this->baseUrl().'/oauth/token', [
+                'grant_type' => 'client_credentials',
+                'scope' => 'online_installments',
+            ]);
+        $token = $response->json('access_token');
+        Log::info('TBC access token', ['token' => $token]);
+        if ($response->failed() || ! is_string($token) || $token === '') {
+            throw new RuntimeException('TBC-სთან ავტორიზაცია ვერ მოხერხდა.');
+        }
 
-            $token = $response->json('access_token');
-
-            if ($response->failed() || ! is_string($token) || $token === '') {
-                throw new RuntimeException('TBC-სთან ავტორიზაცია ვერ მოხერხდა.');
-            }
-
-            return $token;
-        });
+        return $token;
     }
 
     protected function baseUrl(): string
