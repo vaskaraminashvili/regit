@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Product;
+use App\Models\Slide;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -13,7 +15,10 @@ class ProductController extends Controller
             ->where('status', true)
             ->get();
 
-        return view('product.index', compact('products'));
+        $slides = Slide::visible()->get();
+        $brands = Brand::visible()->get();
+
+        return view('product.index', compact('products', 'slides', 'brands'));
     }
 
     public function show(Product $product): View

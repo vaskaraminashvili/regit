@@ -2,28 +2,35 @@
     <!--== Start Slider Area Wrapper ==-->
     <div class="slider-area-wrapper home-2">
         <div class="slider-content-active">
-            <div class="slider-slide-item bg-img">
-                <div class="container-fluid h-100">
-                    <div class="row align-items-center h-100">
-                        <div class="col-lg-12 order-0 order-lg-1 h-100 ">
-                            <div class="slide-img h-100">
-                                <img class="img-fluid w-100 h-100" style="object-fit:contain;" src="assets/banner1.jpeg" alt="Slider"/>
+            @forelse($slides as $slide)
+                <div class="slider-slide-item bg-img">
+                    <div class="container-fluid h-100">
+                        <div class="row align-items-center h-100">
+                            <div class="col-lg-12 order-0 order-lg-1 h-100">
+                                <div class="slide-img h-100">
+                                    @if($slide->url)<a href="{{ $slide->url }}" class="d-block h-100">@endif
+                                    <img class="img-fluid w-100 h-100 mw-100" style="object-fit:cover;"
+                                         src="{{ $slide->getFirstMediaUrl('image') }}" alt="{{ $slide->title ?? 'Slider' }}"/>
+                                    @if($slide->url)</a>@endif
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-{{--             <div class="slider-slide-item bg-img">
-                <div class="container-fluid h-100">
-                    <div class="row align-items-center h-100">
-                        <div class="col-lg-12 order-0 order-lg-1 h-100">
-                            <div class="slide-img h-100">
-                                <img class="img-fluid w-100 h-100" src="assets/banner2.jpg" alt="Slider"/>
+            @empty
+                {{-- Default banner until a slide is added in the admin panel --}}
+                <div class="slider-slide-item bg-img">
+                    <div class="container-fluid h-100">
+                        <div class="row align-items-center h-100">
+                            <div class="col-lg-12 order-0 order-lg-1 h-100">
+                                <div class="slide-img h-100">
+                                    <img class="img-fluid w-100 h-100 mw-100" style="object-fit:cover;" src="assets/banner1.jpeg" alt="Slider"/>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div> --}}
+            @endforelse
         </div>
 
         <div class="slider-dots-arrow-area">
@@ -34,6 +41,24 @@
         </div>
     </div>
     <!--== End Slider Area Wrapper ==-->
+
+    @if($brands->isNotEmpty())
+        <!--== Start Brand Slider ==-->
+        <div class="brand-slider-wrapper mt-4">
+            <div class="container container-wide">
+                <div class="brand-logo-content" data-slick='{"autoplay": true}'>
+                    @foreach($brands as $brand)
+                        <div class="brand-slide">
+                            @if($brand->url)<a href="{{ $brand->url }}" target="_blank" rel="noopener">@endif
+                            <img src="{{ $brand->getFirstMediaUrl('image') }}" alt="{{ $brand->title ?? 'Brand' }}"/>
+                            @if($brand->url)</a>@endif
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+        <!--== End Brand Slider ==-->
+    @endif
 
     <!--== Start Products Area Wrapper ==-->
     <div class="products-area-wrapper mt-3 mb-5">
