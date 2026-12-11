@@ -14,7 +14,7 @@
                     <ul class="main-menu nav">
                         <li><a href="{{ route('home') }}">მთავარი</a></li>
                         <li><a href="{{ route('pages.installation') }}">მონტაჟის სერვისი</a></li>
-                        <li><a href="{{ route('pages.installment') }}">განვადება</a></li>
+                        {{-- <li><a href="{{ route('pages.installment') }}">განვადება</a></li> --}}
                         <li><a href="{{ route('pages.contact') }}">კონტაქტი</a></li>
                     </ul>
                 </div>

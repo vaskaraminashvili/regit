@@ -424,15 +424,17 @@
     border-color: #eeb644;
     background: #fff9eb;
 }
+
 /* Brand slider */
 .brand-logo-content .brand-slide {
     padding: 0 15px;
     text-align: center;
 }
 
-.brand-logo-content .brand-slide img {
+.brand-logo-content .brand-slide img,
+.installment-logo {
     display: inline-block;
     width: 100%;
-    height: 80px;
+    height: 140px;
     object-fit: contain;
 }
