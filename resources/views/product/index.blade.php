@@ -11,7 +11,7 @@
                                     @if ($slide->url)
                                         <a href="{{ $slide->url }}" class="d-block h-100">
                                     @endif
-                                    <img class="img-fluid w-100 h-100 mw-100" style="object-fit:cover;"
+                                    <img class="img-fluid w-100 h-100 mw-100" style="object-fit:contain;"
                                         src="{{ $slide->getFirstMediaUrl('image') }}"
                                         alt="{{ $slide->title ?? 'Slider' }}" />
                                     @if ($slide->url)
@@ -139,10 +139,13 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
-                            <img src="assets/installment/bog.jpeg" class="installment-logo w-auto mw-100" alt="BOG" />
-                            <img src="assets/installment/tbc.jpeg" class="installment-logo w-auto mw-100" alt="TBC" />
+                            <img src="assets/installment/bog.jpeg" class="installment-logo w-auto mw-100"
+                                alt="BOG" />
+                            <img src="assets/installment/tbc.jpeg" class="installment-logo w-auto mw-100"
+                                alt="TBC" />
                             <div data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                <img src="assets/installment/credo.jpeg" class="installment-logo w-auto mw-100" alt="Credo" />
+                                <img src="assets/installment/credo.jpeg" class="installment-logo w-auto mw-100"
+                                    alt="Credo" />
                             </div>
                         </div>
                     </div>
