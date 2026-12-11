@@ -59,6 +59,20 @@
                                             {!! $product->description !!}
                                         </div>
 
+                                        @if($videoId = $product->youtubeId())
+                                            <div class="ratio ratio-16x9 mt-4">
+                                                <iframe src="https://www.youtube.com/embed/{{ $videoId }}"
+                                                        title="{{ $product->title }}" loading="lazy"
+                                                        referrerpolicy="strict-origin-when-cross-origin"
+                                                        allow="encrypted-media; picture-in-picture; fullscreen"
+                                                        allowfullscreen></iframe>
+                                            </div>
+                                            <a href="{{ $product->youtube_url }}" target="_blank" rel="noopener"
+                                               class="d-inline-block mt-2">
+                                                <i class="fa fa-youtube-play"></i> YouTube-ზე ნახვა
+                                            </a>
+                                        @endif
+
                                         @if($product->in_stock)
                                             <form method="POST" action="{{ route('cart.add', $product) }}" class="mt-4 product-add-to-cart-form" data-installation-fee="{{ config('shop.installation_fee') }}">
                                                 @csrf

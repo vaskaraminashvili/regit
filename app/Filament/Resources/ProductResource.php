@@ -35,6 +35,13 @@ class ProductResource extends Resource
                 Forms\Components\RichEditor::make('description')
                     ->required()
                     ->columnSpanFull(),
+                TextInput::make('youtube_url')
+                    ->label('YouTube video link (optional)')
+                    ->placeholder('https://www.youtube.com/watch?v=...')
+                    ->regex(Product::YOUTUBE_REGEX)
+                    ->validationMessages(['regex' => 'Paste a link to a YouTube video.'])
+                    ->maxLength(255)
+                    ->columnSpanFull(),
                 Forms\Components\Section::make()
                     ->schema([
                         TextInput::make('price')
