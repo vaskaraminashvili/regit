@@ -438,6 +438,7 @@
     height: 140px;
     object-fit: contain;
 }
+
 /* Georgian fonts */
 @font-face {
     font-family: "BPG Web 002 Caps";
@@ -459,16 +460,28 @@ textarea {
     font-family: "Droid Sans Georgian", "Poppins", sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
 .breadcrumb li a {
     font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
-    font-weight: normal; /* only a Regular weight exists; avoids faux-bold */
+    font-weight: normal;
+    /* only a Regular weight exists; avoids faux-bold */
 }
 
 /* Equal-height product thumbs */
 .product-item__thumb {
-    height: 260px;
+    height: 470px;
+    background-color: #ffffff;
 }
 
 .product-item__thumb a {
@@ -479,7 +492,7 @@ h1, h2, h3, h4, h5, h6,
 .product-item__thumb img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 /* Equal-height product titles: 3 lines max */
