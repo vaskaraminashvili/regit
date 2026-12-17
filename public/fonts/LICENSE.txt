@@ -1,0 +1,18 @@
+Font: Droid Sans Georgian
+
+Embedded copyright notice:
+Copyright (c) 2011 by Ascender Corporation; BPG-InfoTech. All rights reserved.
+
+Embedded licence statement:
+Licensed under the Apache License, Version 2.0
+http://bpgfonts.wordpress.com
+
+Embedded licence URL: http://www.apache.org/licenses/LICENSE-2.0
+
+Author release pages:
+https://bpgfonts.wordpress.com/2013/04/19/bpg-georgian-droid/
+
+Original author downloads:
+https://app.box.com/s/irni9rfbbwdxjp6zvlb6
+https://app.box.com/s/n6tnypxbsyltjjnm8xcc/file/7605619934
+

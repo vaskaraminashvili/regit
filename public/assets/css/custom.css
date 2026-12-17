@@ -438,3 +438,56 @@
     height: 140px;
     object-fit: contain;
 }
+/* Georgian fonts */
+@font-face {
+    font-family: "BPG Web 002 Caps";
+    src: url("../../fonts/bpg-web-002-caps-86219167.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Droid Sans Georgian";
+    src: url("../../fonts/droid-sans-georgian-823dfb5d.ttf") format("truetype");
+    font-display: swap;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: "Droid Sans Georgian", "Poppins", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.breadcrumb li a {
+    font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
+    font-weight: normal; /* only a Regular weight exists; avoids faux-bold */
+}
+
+/* Equal-height product thumbs */
+.product-item__thumb {
+    height: 260px;
+}
+
+.product-item__thumb a {
+    display: block;
+    height: 100%;
+}
+
+.product-item__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Equal-height product titles: 3 lines max */
+.product-item__content .title {
+    line-height: 1.3;
+    height: 3.9em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}

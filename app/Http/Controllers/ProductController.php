@@ -14,6 +14,8 @@ class ProductController extends Controller
     {
         $products = Product::query()
             ->where('status', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
             ->get();
 
         $slides = Slide::visible()->get();

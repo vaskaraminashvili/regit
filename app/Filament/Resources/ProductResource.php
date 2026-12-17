@@ -11,6 +11,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
+use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -48,8 +49,14 @@ class ProductResource extends Resource
                             ->numeric(),
 
                         Forms\Components\Toggle::make('in_stock'),
-                        Forms\Components\Toggle::make('status')
-                    ])->columns(3),
+                        Forms\Components\Toggle::make('status'),
+                        TextInput::make('sort_order')
+                            ->label('Sort order (lower = first)')
+                            ->numeric()
+                            ->integer()
+                            ->minValue(0)
+                            ->default(0),
+                    ])->columns(4),
                 SpatieMediaLibraryFileUpload::make('images')
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                     ->columnSpanFull()
@@ -62,11 +69,12 @@ class ProductResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->defaultSort('sort_order')
+            ->reorderable('sort_order')
             ->columns([
-                TextColumn::make('sku')
-                    ->label('SKU')
-                    ->searchable()
-                    ->sortable(),
+                SpatieMediaLibraryImageColumn::make('image')
+                    ->collection('products')
+                    ->limit(1),
                 TextColumn::make('title')
                     ->searchable()
                     ->sortable(),
