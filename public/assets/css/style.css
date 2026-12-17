@@ -33,7 +33,7 @@
 body {
   color: #303030;
   font-size: 15px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Droid Sans Georgian", "Poppins", sans-serif;
   font-weight: 400;
   line-height: 1.6;
   margin: 0;
@@ -128,7 +128,7 @@ h6,
 .h6 {
   color: #1b1b1c;
   line-height: 1.2;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
   font-weight: 700;
 }
 
@@ -288,7 +288,7 @@ button:active, button:focus {
   display: inline-block;
   font-size: 18px;
   font-weight: 600;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
   height: 45px;
   letter-spacing: 0.025em;
   line-height: 41px;
@@ -1982,7 +1982,7 @@ Scroll Top Button
   color: #1b1b1c;
   font-size: 22px;
   display: block;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
   font-weight: 700;
 }
 .ht-countdown--light .countdown-item:after {
@@ -2133,7 +2133,7 @@ Scroll Top Button
   color: #FFFFFF;
   font-size: 18px;
   font-weight: 600;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
   text-transform: uppercase;
   position: absolute;
   height: 100%;
@@ -2353,7 +2353,7 @@ Scroll Top Button
   content: ">";
   color: #FFFFFF;
   font-size: 18px;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
   vertical-align: middle;
   line-height: 1;
   display: inline-block;
@@ -2364,7 +2364,7 @@ Scroll Top Button
 .breadcrumb li a {
   color: #FFFFFF;
   font-size: 18px;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
   font-weight: 300;
   line-height: 1;
 }
@@ -2409,7 +2409,7 @@ Scroll Top Button
   color: #FFFFFF;
   font-weight: 600;
   font-size: 20px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Droid Sans Georgian", "Poppins", sans-serif;
   text-transform: uppercase;
   position: absolute;
   left: 50%;
@@ -2811,7 +2811,7 @@ Scroll Top Button
 }
 .prod-details-info-content .price {
   font-size: 24px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Droid Sans Georgian", "Poppins", sans-serif;
   margin-bottom: 33px;
 }
 @media only screen and (max-width: 767.98px) {
@@ -3019,7 +3019,7 @@ Scroll Top Button
 .product-rating-wrap .display-ratings .rating-item .rating-author-txt .rating-meta h3 {
   font-size: 14px;
   margin-top: 0;
-  font-family: "Poppins", sans-serif;
+  font-family: "Droid Sans Georgian", "Poppins", sans-serif;
   display: inline-block;
 }
 .product-rating-wrap .display-ratings .rating-item .rating-author-txt .rating-meta .time {
@@ -3511,7 +3511,7 @@ Scroll Top Button
   font-size: 20px;
   line-height: 1;
   color: #1b1b1c;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
 }
 .blog-item__info .post-date span:first-child {
   padding-bottom: 5px;
@@ -3522,7 +3522,7 @@ Scroll Top Button
 }
 .blog-item__info .post-meta a, .blog-item__info .post-meta span {
   color: #1b1b1c;
-  font-family: "Oswald", sans-serif;
+  font-family: "BPG Web 002 Caps", "Oswald", sans-serif;
 }
 .blog-item__info .post-meta a a:hover, .blog-item__info .post-meta span a:hover {
   color: #eeb644;
@@ -3637,7 +3637,7 @@ Scroll Top Button
 }
 .author-info .author-txt h5 .designation {
   font-size: 14px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Droid Sans Georgian", "Poppins", sans-serif;
   display: block;
   font-weight: 500;
   margin-top: 7px;

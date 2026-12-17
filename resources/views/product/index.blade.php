@@ -76,8 +76,7 @@
             <div class="row mb-3">
                 <div class="col-lg-5 m-auto text-center">
                     <div class="d-flex align-items-center ">
-                        <img src="assets/adzone.jpeg" class=" img-fluid w-25 me-2" alt="">
-                        <p>— ის ბრენდის პრემიუმ კლასის ვიდეო რეგისტრატორები</p>
+                        <p class="text-center fw-bold fs-3">პრემიუმ კლასის ვიდეო რეგისტრატორები</p>
                     </div>
                 </div>
             </div>
@@ -102,13 +101,6 @@
                             </div>
 
                             <div class="product-item__content">
-                                <div class="ratting">
-                                    <span><i class="ion-android-star"></i></span>
-                                    <span><i class="ion-android-star"></i></span>
-                                    <span><i class="ion-android-star"></i></span>
-                                    <span><i class="ion-android-star"></i></span>
-                                    <span><i class="ion-android-star"></i></span>
-                                </div>
                                 <h4 class="title"><a
                                         href="{{ route('product.show', ['product' => $product->id]) }}">{{ $product->title }}</a>
                                 </h4>
